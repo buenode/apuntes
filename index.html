@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Apuntes y Estudio SUD</title>
+    
+    <!-- FUENTES GOOGLE FORMS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-ornament">— ❦ —</div>
+            <h1 class="splash-title">MIGUEL BUENO</h1>
+            <div class="splash-ornament">— ❦ —</div>
+            <p class="splash-subtitle">— CUADERNO DE ESTUDIO —</p>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
+    <header class="glass-header" style="flex-direction: column; align-items: stretch;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="logo-container">
+                <h1 class="app-title">Apuntes SUD</h1>
+            </div>
+
+            <nav class="nav-group" aria-label="Navegación principal">
+                <button id="toggleToolsBtn" class="nav-btn glow-tools" type="button">
+                    <span class="btn-icon" aria-hidden="true">🛠️</span> Herramientas
+                </button>
+
+                <input type="checkbox" id="menuToggle" class="menu-toggle-checkbox">
+                <label for="menuToggle" class="hamburger-btn" aria-label="Más opciones">☰</label>
+
+                <button id="openLibraryModalBtn" class="btn-app-sud-glow" type="button">
+                    <span class="btn-icon" aria-hidden="true">📖</span> Web SUD
+                </button>
+                <div class="new-project-wrap">
+                    <button id="addProjectBtn" class="action-btn" type="button" title="Nuevo cuaderno" aria-label="Nuevo cuaderno">+</button>
+                    <div id="newProjectPopover" class="new-project-popover hidden">
+                        <input type="text" id="newProjectInput" placeholder="Nombre del cuaderno" maxlength="30">
+                        <button type="button" id="confirmNewProjectBtn" class="popover-btn" title="Crear">✔️</button>
+                        <button type="button" id="cancelNewProjectBtn" class="popover-btn danger" title="Cancelar">✕</button>
+                    </div>
+                </div>
+
+                <div class="dropdown-menu">
+                    <div class="search-container" style="position: relative; display: flex; align-items: center;">
+                        <input type="text" id="searchInput" placeholder="🔍 Buscar notas..." style="padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.1); color: white; font-size: 0.85rem; outline: none; width: 100%; transition: all 0.3s ease;">
+                    </div>
+
+                    <button class="nav-btn active" data-view="notes" type="button">
+                        <span class="btn-icon" aria-hidden="true">📝</span> Apuntes
+                    </button>
+                    <button class="nav-btn" data-view="content" type="button">
+                        <span class="btn-icon" aria-hidden="true">📚</span> Contenido
+                    </button>
+
+                    <div class="project-selector-container">
+                        <select id="projectSelect" class="project-select" aria-label="Seleccionar cuaderno"></select>
+                        <button id="deleteProjectBtn" class="action-btn danger" type="button" title="Eliminar cuaderno" aria-label="Eliminar cuaderno">🗑️</button>
+                    </div>
+
+                    <button id="darkModeToggle" class="nav-btn theme-btn" type="button" title="Cambiar tema" aria-label="Cambiar tema">🌙 Tema</button>
+                </div>
+            </nav>
+        </div>
+
+        <div id="collapsibleToolbar" class="collapsible-toolbar hidden">
+            <div class="toolbar-header">
+                <span>🛠️ Herramientas de Edición</span>
+                <button id="closeToolsBtn" type="button" class="close-tools-btn" aria-label="Cerrar herramientas">❌</button>
+            </div>
+            <div class="toolbar-content">
+                <div class="tool-group">
+                    <button type="button" class="tool-btn-format" data-cmd="bold" title="Negrita"><b>B</b></button>
+                    <button type="button" class="tool-btn-format" data-cmd="italic" title="Cursiva"><i>I</i></button>
+                    <button type="button" class="tool-btn-format" data-cmd="underline" title="Subrayado"><u>U</u></button>
+                    <button type="button" class="tool-btn-format" data-cmd="strikeThrough" title="Tachado"><s>S</s></button>
+                    <label class="color-picker-label" title="Color de texto">
+                        🎨 <input type="color" id="textColorPicker" value="#000000">
+                    </label>
+                </div>
+
+                <div class="tool-group">
+                    <button type="button" id="insertBoxBtn" class="tool-btn">📦 Cuadro</button>
+                    <button type="button" id="insertStickyBtn" class="tool-btn">📌 Nota</button>
+                    <button type="button" id="insertImgBtn" class="tool-btn">🖼️ Imagen</button>
+                    <button type="button" id="insertCommentBtn" class="tool-btn">💬 Comentario</button>
+                    <input type="file" id="imgInput" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="tool-group zoom-group">
+                    <button type="button" id="zoomOutBtn" class="tool-btn">🔍-</button>
+                    <span id="zoomLabel">100%</span>
+                    <button type="button" id="zoomInBtn" class="tool-btn">🔍+</button>
+                    <button type="button" id="zoomResetBtn" class="tool-btn">↺</button>
+                </div>
+
+                <div class="tool-group">
+                    <button type="button" id="aiMejorarBtn" class="tool-btn ai-trigger-btn">✨ Mejorar con IA</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- ÁREA DE HOJA DE TRABAJO -->
+        <section id="notesView" class="view-section">
+            <div id="workspace" class="workspace-area">
+                <div id="textEditor" class="main-editor" contenteditable="true" placeholder="Empieza a escribir tus notas o estudios aquí..."></div>
+            </div>
+        </section>
+
+        <section id="contentView" class="view-section hidden">
+            <div class="content-view-container">
+                <h2 class="content-view-title">📚 Contenido</h2>
+                <p class="content-view-subtitle">Todos tus cuadernos guardados.</p>
+                <div id="contentCardsContainer" class="content-cards-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="boxEditorMenu" class="box-editor-popover hidden">
+        <div class="popover-row">
+            <label title="Color de Borde">
+                🔲 <input type="color" id="boxBorderColor" value="#000000">
+            </label>
+            <label title="Grosor de Borde">
+                📏
+                <select id="boxBorderSize">
+                    <option value="1px">Fino</option>
+                    <option value="2px" selected>Medio</option>
+                    <option value="4px">Grueso</option>
+                </select>
+            </label>
+            <label title="Color de Fondo">
+                🎨 <input type="color" id="boxBgColor" value="#ffffff">
+            </label>
+        </div>
+        <div class="popover-row buttons-row">
+            <button type="button" id="duplicateBoxBtn" class="popover-btn" title="Duplicar">📋 Duplicar</button>
+            <button type="button" id="deleteBoxBtn" class="popover-btn danger" title="Eliminar">🗑️ Eliminar</button>
+        </div>
+    </div>
+
+    <!-- MODAL MEJORAR CON IA -->
+    <div id="aiOverlay" class="ai-overlay hidden">
+        <div id="aiMenuCard" class="ai-card hidden">
+            <div class="ai-card-header">
+                <span>✨ Mejorar mi apunte</span>
+                <button type="button" id="aiMenuCloseBtn" class="ai-close-btn" aria-label="Cerrar">✕</button>
+            </div>
+            <p class="ai-card-subtitle">¿Qué querés hacer?</p>
+            <div id="aiScopeNote" class="ai-scope-note hidden"></div>
+            <div class="ai-options">
+                <button type="button" class="ai-option-btn" data-action="improve">🪄 Mejorar y ordenar</button>
+                <button type="button" class="ai-option-btn" data-action="summarize">📝 Resumir</button>
+                <button type="button" class="ai-option-btn" data-action="explain">🧠 Explicar más fácil</button>
+                <button type="button" class="ai-option-btn" data-action="correct">✍️ Corregir</button>
+                <button type="button" class="ai-option-btn" data-action="questions">❓ Crear preguntas</button>
+                <button type="button" class="ai-option-btn" data-action="flashcards">🃏 Crear tarjetas de estudio</button>
+            </div>
+            <button type="button" id="aiMenuCancelBtn" class="ai-cancel-btn">Cancelar</button>
+        </div>
+
+        <div id="aiResultCard" class="ai-card hidden">
+            <div class="ai-card-header">
+                <span>✨ Prompt preparado</span>
+                <button type="button" id="aiResultCloseBtn" class="ai-close-btn" aria-label="Cerrar">✕</button>
+            </div>
+            <p class="ai-card-subtitle">Tu instrucción está lista para usar en ChatGPT.</p>
+            <textarea id="aiResultTextarea" class="ai-result-textarea" readonly></textarea>
+            <div class="ai-result-actions">
+                <button type="button" id="aiCopyBtn" class="ai-primary-btn">📋 Copiar para ChatGPT</button>
+                <button type="button" id="aiOpenChatGptBtn" class="ai-secondary-btn">🤖 Abrir ChatGPT</button>
+            </div>
+            <span id="aiCopyConfirm" class="ai-copy-confirm hidden">✅ ¡Prompt copiado!</span>
+        </div>
+
+        <div id="aiEmptyCard" class="ai-card ai-empty-card hidden">
+            <p>⚠️ Este apunte está vacío.</p>
+            <p class="ai-card-subtitle">Agregá contenido antes de utilizar esta función.</p>
+            <button type="button" id="aiEmptyOkBtn" class="ai-primary-btn">Entendido</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
