@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgInput = document.getElementById('imgInput');
     const textColorPicker = document.getElementById('textColorPicker');
 
+    // Inicialización del estado guardado en localStorage
     initProjects();
     loadContent();
     setupTheme();
@@ -75,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    /* --- GESTIÓN DE LOCALSTORAGE PARA EL CONTENIDO --- */
     function saveContent() {
         if (!workspace) return;
         const key = `app_notes_${currentProject}`;
@@ -253,12 +255,14 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const cmd = btn.getAttribute('data-cmd');
             document.execCommand(cmd, false, null);
+            saveContent();
         });
     });
 
     if (textColorPicker) {
         textColorPicker.addEventListener('input', (e) => {
             document.execCommand('foreColor', false, e.target.value);
+            saveContent();
         });
     }
 
@@ -681,9 +685,6 @@ document.addEventListener('DOMContentLoaded', () => {
         marker.textContent = '💬';
         anchor.appendChild(marker);
 
-        // Si hay un cursor/selección activa dentro del editor, insertar ahí.
-        // Si no (por ejemplo, primera acción al entrar a la app o en el celular
-        // donde el teclado no dejó una selección clara), se agrega al final.
         let inserted = false;
         try {
             const sel = window.getSelection();
@@ -772,7 +773,6 @@ document.addEventListener('DOMContentLoaded', () => {
         popover.style.top = `${Math.max(top, 5)}px`;
         popover.style.left = `${left}px`;
 
-        /* Burbuja/flechita que apunta hacia el marcador 💬 */
         const arrowLeft = Math.min(Math.max((markerRect.left - workspaceRect.left) - left, 12), 240);
         const arrow = document.createElement('div');
         arrow.className = 'comment-bubble-arrow';
@@ -830,7 +830,6 @@ document.addEventListener('DOMContentLoaded', () => {
         popover.onclick = (e) => e.stopPropagation();
         popover.onpointerdown = (e) => e.stopPropagation();
 
-        // Deja el cursor listo para escribir apenas se abre el cuadro
         setTimeout(() => {
             body.focus();
             const range = document.createRange();
@@ -869,6 +868,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { zoomLevel = Math.max(zoomLevel - 0.1, 0.6); updateZoom(); });
     if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => { zoomLevel = 1; updateZoom(); });
 
+    /* --- GESTIÓN DE LOCALSTORAGE PARA EL TEMA MODO OSCURO --- */
     function setupTheme() {
         const isDark = localStorage.getItem('app_theme') === 'dark';
         if (isDark) document.body.classList.add('dark-mode');
@@ -908,10 +908,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const card = document.createElement('div');
             card.className = 'content-card';
-
-            /* Efecto tarjetas apiladas tipo billetera: cada tarjeta queda
-               "pegada" (sticky) un poco más abajo que la anterior, así al
-               hacer scroll se van apilando y se ve un filo de las de arriba. */
             card.style.top = `${8 + index * 14}px`;
             card.style.zIndex = String(index + 1);
 
@@ -966,7 +962,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // LOGICA IA / CHATGPT
+    // LÓGICA IA / CHATGPT
     const aiMejorarBtn = document.getElementById('aiMejorarBtn');
     const aiOverlay = document.getElementById('aiOverlay');
     const aiMenuCard = document.getElementById('aiMenuCard');
